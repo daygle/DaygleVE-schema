@@ -31,6 +31,7 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Tests
         run: cargo test --all-targets
-      # Checks that the bindings are valid TypeScript, not that they match the Rust types.
+      - name: Check the TypeScript bindings match the Rust types
+        run: python3 scripts/check-bindings.py
       - name: Type-check the TypeScript bindings
         run: npx --yes --package typescript@6 tsc --noEmit --strict generated/typescript/index.ts

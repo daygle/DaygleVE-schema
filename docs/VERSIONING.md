@@ -33,14 +33,13 @@ value is exported as `API_VERSION` (Rust) and embedded in the backend router.
 - Both backend and frontend pin an exact `daygleve-schema` / `@daygleve/schema`
   version and upgrade deliberately.
 
-## Regenerating bindings
+## Updating the TypeScript bindings
 
-The TypeScript bindings in `generated/typescript/` are produced from the
-annotated Rust types:
+The TypeScript bindings in `generated/typescript/` mirror the annotated
+Rust types and are maintained by hand. To list any differences:
 
 ```sh
-./scripts/generate.sh
+./scripts/check-bindings.py
 ```
 
-Regenerate and commit whenever a type changes. CI verifies the checked-in
-bindings match the Rust source.
+Update them whenever a type changes. CI runs this check on every pull request.

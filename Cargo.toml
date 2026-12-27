@@ -14,5 +14,5 @@ typeshare = "1"
 # Types-only crate. This crate MUST NOT depend on any web framework,
 # database, hypervisor, or UI library. It defines request/response shapes,
 # enums, error formats and versioning rules that are shared by
-# DaygleVE-backend (Rust) and DaygleVE-frontend (TypeScript, via generated
+# DaygleVE-backend (Rust) and DaygleVE-frontend (TypeScript, via the
 # bindings). See docs/VERSIONING.md for the compatibility contract.
