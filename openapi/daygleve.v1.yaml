@@ -14,7 +14,7 @@ info:
     Single-node virtualization control API for KVM/QEMU VMs, LXC containers,
     ZFS storage, Linux networking, GPU passthrough and metrics.
   license:
-    name: Apache-2.0
+    name: MIT
 servers:
   - url: /api/v1
 security:

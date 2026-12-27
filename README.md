@@ -81,4 +81,4 @@ Commit both changes together. CI runs the same check.
 
 ## License
 
-Apache-2.0.
+[MIT](LICENSE)

@@ -2,7 +2,7 @@
   "name": "@daygleve/schema",
   "version": "1.0.0",
   "description": "Shared API types for the DaygleVE virtualization platform (TypeScript bindings). Types only - no business logic, no UI.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "types": "./generated/typescript/index.ts",
   "exports": {
