@@ -9,8 +9,8 @@
 //!
 //! - **Types only.** No business logic, no I/O, no framework or UI code.
 //! - Every public type derives [`serde::Serialize`] + [`serde::Deserialize`]
-//!   and is annotated with `#[typeshare]` so TypeScript bindings can be
-//!   generated (`scripts/generate.sh` → `generated/typescript`).
+//!   and is annotated with `#[typeshare]` so CI can check it against
+//!   the TypeScript bindings (`scripts/check-bindings.py`).
 //! - Backend and frontend both import from here; they never redefine these
 //!   shapes locally.
 //!

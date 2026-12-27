@@ -20,7 +20,7 @@ between the backend and the frontend.
 │      (Rust)        │                                      │  (types only)      │
 └────────────────────┘         imports @daygleve/schema     └────────────────────┘
 ┌────────────────────┐  ◀───────────────────────────────         ▲
-│  DaygleVE-frontend │      (generated TypeScript)                │
+│  DaygleVE-frontend │      (TypeScript bindings)                 │
 │    (SvelteKit)     │────────────────────────────────────────────┘
 └────────────────────┘
 ```
@@ -37,9 +37,9 @@ between the backend and the frontend.
 | Path                          | Purpose                                         |
 | ----------------------------- | ----------------------------------------------- |
 | `src/`                        | Canonical Rust type definitions.                |
-| `generated/typescript/`       | Generated TS bindings + `@daygleve/schema` pkg. |
+| `generated/typescript/`       | TS bindings for the `@daygleve/schema` pkg.     |
 | `openapi/daygleve.v1.yaml`    | REST endpoint surface (paths, methods, auth).   |
-| `scripts/generate.sh`         | Regenerates the TypeScript bindings.            |
+| `scripts/check-bindings.py`   | Checks the TS bindings match the Rust types.    |
 | `docs/VERSIONING.md`          | API/SemVer versioning and compatibility rules.  |
 
 ## Consuming from the backend (Rust)
@@ -67,14 +67,17 @@ import type { Vm, CreateVmRequest, ApiError } from "@daygleve/schema";
 
 `common` · `auth` · `vm` · `lxc` · `storage` · `network` · `gpu` · `metrics`
 
-## Regenerating bindings
+## Updating the TypeScript bindings
+
+`generated/typescript/index.ts` is maintained by hand, despite the folder name.
+When you change a Rust type, make the same change there, then run:
 
 ```sh
-cargo build           # type-check the Rust definitions
-./scripts/generate.sh # regenerate generated/typescript/index.ts
+cargo build                 # type-check the Rust definitions
+./scripts/check-bindings.py # list any differences from the Rust types
 ```
 
-Commit the regenerated bindings alongside the Rust change.
+Commit both changes together. CI runs the same check.
 
 ## License
 
