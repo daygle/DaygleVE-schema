@@ -2,3 +2,28 @@
 Cargo.lock
 node_modules
 *.log
+
+# Secrets and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Build and test output
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+coverage/
+*.tsbuildinfo
+
+# Editor, system and log files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
