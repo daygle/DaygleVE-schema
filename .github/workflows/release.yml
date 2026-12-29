@@ -20,7 +20,7 @@ jobs:
           tar -czf "daygleve-schema-ts-${{ github.ref_name }}.tar.gz" -C generated/typescript index.ts
           sha256sum daygleve-schema-ts-*.tar.gz > daygleve-schema-ts-${{ github.ref_name }}.sha256
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             daygleve-schema-ts-*.tar.gz
